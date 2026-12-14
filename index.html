@@ -1,52 +1,223 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MARVSEC-AI</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #071426;
-      color: white;
-      text-align: center;
-    }
-    header {
-      padding: 25px;
-      background: #0866d9;
-      font-size: 26px;
-      font-weight: bold;
-    }
-    main {
-      padding: 70px 20px;
-    }
-    h1 {
-      font-size: 38px;
-    }
-    p {
-      color: #cbd5e1;
-      font-size: 18px;
-      line-height: 1.6;
-    }
-    button {
-      background: #0878ff;
-      color: white;
-      border: none;
-      padding: 15px 28px;
-      border-radius: 8px;
-      font-size: 17px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARVSEC-AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: white;
+}
+header {
+  background: #0866d9;
+  padding: 24px 16px;
+  text-align: center;
+}
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+header p {
+  margin-bottom: 0;
+}
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+h2 {
+  color: #66aaff;
+}
+.card {
+  background: #12243b;
+  border: 1px solid #294565;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 15px 0;
+}
+button {
+  background: #0878ff;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover {
+  background: #005ac2;
+}
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 7px;
+  border: 1px solid #52708e;
+  background: #071426;
+  color: white;
+  font-size: 16px;
+}
+section {
+  margin-top: 28px;
+  scroll-margin-top: 15px;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 12px;
+  background: #10243c;
+}
+.nav button {
+  font-size: 13px;
+  padding: 10px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #9db5d0;
+}
+#result {
+  color: #66c5ff;
+  font-weight: bold;
+}
+</style>
 </head>
+
 <body>
-  <header>MARVSEC-AI</header>
-  <main>
-    <h1>Welcome to MARVSEC-AI</h1>
-    <p>Artificial Intelligence Cybersecurity Platform</p>
-    <p>Smarter security. Safer digital future.</p>
-    <button>Get Started</button>
-  </main>
+
+<header>
+  <h1>MARVSEC-AI</h1>
+  <p>All-in-One Cybersecurity Platform</p>
+  <p>Smarter Security. Safer Digital World.</p>
+</header>
+
+<nav class="nav">
+  <button onclick="goTo('dashboard')">Home</button>
+  <button onclick="goTo('password')">Password Security</button>
+  <button onclick="goTo('phishing')">Phishing</button>
+  <button onclick="goTo('academy')">Academy</button>
+  <button onclick="goTo('safety')">Online Safety</button>
+</nav>
+
+<main>
+
+<section id="dashboard">
+  <h2>Welcome to MARVSEC-AI</h2>
+  <p>Your cybersecurity learning and protection centre.</p>
+
+  <div class="card">
+    <h3>Security Dashboard</h3>
+    <p>Explore tools and learn how to stay safe online.</p>
+    <button onclick="goTo('academy')">Start Learning</button>
+  </div>
+</section>
+
+<section id="password">
+  <h2>Password Security</h2>
+  <div class="card">
+    <p>Check the strength of a password on this device.</p>
+    <input type="password" id="passwordInput"
+      placeholder="Enter a test password">
+    <button onclick="checkPassword()">Check Strength</button>
+    <p id="result" aria-live="polite"></p>
+    <p>For privacy, use a test password, never your real password.</p>
+  </div>
+</section>
+
+<section id="phishing">
+  <h2>Phishing Awareness</h2>
+  <div class="card">
+    <h3>Recognize Online Scams</h3>
+    <p>Be careful with unexpected messages and suspicious links.</p>
+    <ul>
+      <li>Check who sent the message.</li>
+      <li>Don't open suspicious links.</li>
+      <li>Never share your passwords or verification codes.</li>
+      <li>Verify requests through official channels.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="academy">
+  <h2>Cybersecurity Academy</h2>
+  <div class="card">
+    <h3>Beginner Training</h3>
+    <p>Learn cybersecurity step by step.</p>
+    <ol>
+      <li>Introduction to Cybersecurity</li>
+      <li>Understanding Networks</li>
+      <li>Password Protection</li>
+      <li>Phishing and Social Engineering</li>
+      <li>Safe Browsing</li>
+    </ol>
+  </div>
+</section>
+
+<section id="safety">
+  <h2>Online Safety</h2>
+  <div class="card">
+    <h3>Protect Your Digital Life</h3>
+    <ul>
+      <li>Use strong, unique passwords.</li>
+      <li>Enable two-factor authentication.</li>
+      <li>Keep your phone updated.</li>
+      <li>Avoid unknown downloads.</li>
+      <li>Back up important information.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>MARVSEC-AI © 2026</p>
+  <p>Building a safer digital future.</p>
+</footer>
+
+<script>
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function checkPassword() {
+  const password = document.getElementById("passwordInput").value;
+  const result = document.getElementById("result");
+
+  if (!password) {
+    result.textContent = "Please enter a test password.";
+    return;
+  }
+
+  let score = 0;
+
+  if (password.length >= 12) score++;
+  if (/[A-Z]/.test(password)) score++;
+  if (/[a-z]/.test(password)) score++;
+  if (/[0-9]/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+
+  if (score <= 2) {
+    result.textContent = "Weak - improve this password.";
+  } else if (score <= 4) {
+    result.textContent = "Moderate - make it stronger.";
+  } else {
+    result.textContent = "Good - this has several strong features.";
+  }
+}
+</script>
+
 </body>
 </html>
