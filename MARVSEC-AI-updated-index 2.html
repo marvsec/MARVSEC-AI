@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0866d9">
+<title>MARVSEC AI | Cybersecurity Learning & Safety</title>
+<style>
+:root{--blue:#0866d9;--blue2:#0b82ff;--bg:#071426;--panel:#12243b;--line:#294565;--muted:#a9bfd8;--green:#42d392;--red:#ff7777}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(135deg,#0754b8,#0878ff);padding:30px 18px;text-align:center}
+header h1{font-size:clamp(28px,7vw,42px);margin:0;letter-spacing:1px}
+header p{margin:5px 0 0}
+nav{position:sticky;top:0;z-index:5;background:#10243c;padding:10px;display:flex;gap:8px;overflow-x:auto}
+nav button{white-space:nowrap;padding:10px 13px;font-size:14px}
+button{background:var(--blue2);color:white;border:0;border-radius:9px;padding:12px 17px;font-size:15px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+button.secondary{background:#263e59;border:1px solid #52708e}
+main{max-width:900px;margin:auto;padding:18px}
+section{margin:28px 0;scroll-margin-top:75px}
+h2{color:#79b7ff;margin-bottom:12px}
+h3{margin-top:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 12px;border-radius:8px;border:1px solid #52708e;background:#071426;color:white;font:inherit}
+textarea{min-height:105px;resize:vertical}
+.small{font-size:13px;color:var(--muted)}
+.notice{border-left:4px solid #f0b64d;padding:10px 13px;background:#302b20;border-radius:7px;color:#ffe4ae}
+.result{margin-top:12px;padding:12px;border-radius:9px;background:#0a1b30;border:1px solid var(--line);white-space:pre-wrap}
+.good{color:var(--green)}.bad{color:var(--red)}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.progress{height:9px;background:#263e59;border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--green)}
+.chat{max-height:330px;overflow:auto;background:#071426;border:1px solid var(--line);padding:12px;border-radius:10px;margin:12px 0}
+.chat p{padding:10px;background:#142d49;border-radius:9px;overflow-wrap:anywhere}
+footer{text-align:center;padding:28px;color:var(--muted)}
+a{color:#8bc2ff}
+ul,ol{padding-left:22px}
+</style>
+</head>
+<body>
+<header>
+<h1>MARVSEC AI</h1>
+<p>All-in-One Cybersecurity Learning & Safety Platform</p>
+<p><strong>Smarter Security. Safer Digital World.</strong></p>
+</header>
+<nav aria-label="Main navigation">
+<button onclick="goTo('home')">Home</button>
+<button onclick="goTo('password')">Password Tool</button>
+<button onclick="goTo('phishing')">Phishing Check</button>
+<button onclick="goTo('copilot')">AI Copilot</button>
+<button onclick="goTo('academy')">Academy</button>
+<button onclick="goTo('safety')">Safety</button>
+</nav>
+<main>
+<section id="home">
+<h2>Welcome to MARVSEC AI</h2>
+<p>Your beginner-friendly centre for cybersecurity learning and safer online habits.</p>
+<div class="grid">
+<div class="card"><h3>🔐 Password security</h3><p>Check a sample password locally on your device.</p><button onclick="goTo('password')">Check password</button></div>
+<div class="card"><h3>🎣 Phishing awareness</h3><p>Look for common warning signs in suspicious links and messages.</p><button onclick="goTo('phishing')">Check a link</button></div>
+<div class="card"><h3>🎓 Learn cybersecurity</h3><p>Study beginner lessons and test your knowledge.</p><button onclick="goTo('academy')">Start learning</button></div>
+</div>
+</section>
+
+<section id="password">
+<h2>🔐 Password Security Checker</h2>
+<div class="card">
+<p>Enter a made-up test password. This checker runs in your browser; the password is not sent to a server or saved.</p>
+<label for="passwordInput">Test password</label>
+<input id="passwordInput" type="password" autocomplete="off" placeholder="Enter a test password">
+<button onclick="checkPassword()">Check strength</button>
+<button class="secondary" onclick="togglePassword()">Show / hide</button>
+<div class="progress" style="margin-top:15px"><span id="passwordBar"></span></div>
+<div id="passwordResult" class="result" aria-live="polite">Your result will appear here.</div>
+<p class="small">Never enter a password you currently use for email, banking, social media or any other account. A password checker cannot guarantee that a password is safe.</p>
+</div>
+</section>
+
+<section id="phishing">
+<h2>🎣 Phishing & Suspicious Link Checker</h2>
+<div class="card">
+<p>Paste a link you are unsure about. The tool checks for common warning signs only. It does not visit the link or prove whether a website is safe.</p>
+<label for="urlInput">Website link</label>
+<input id="urlInput" type="text" placeholder="https://example.com">
+<button onclick="checkUrl()">Check warning signs</button>
+<div id="urlResult" class="result" aria-live="polite">Your link analysis will appear here.</div>
+</div>
+<div class="card">
+<h3>Common phishing warning signs</h3>
+<ul><li>Unexpected requests for passwords, PINs or one-time codes.</li><li>Urgent threats or prizes that pressure you to act quickly.</li><li>Misspelled brand names or strange website addresses.</li><li>Unexpected attachments or payment requests.</li></ul>
+</div>
+</section>
+
+<section id="copilot">
+<h2>🤖 MARVSEC AI Copilot</h2>
+<div class="card">
+<p>Ask a beginner cybersecurity question. This first version uses a small built-in learning guide; it is not connected to a live AI model yet.</p>
+<div id="chat" class="chat" role="log" aria-live="polite"><p><strong>MARVSEC:</strong> Hello! Ask me about passwords, phishing, malware, two-factor authentication or safe browsing.</p></div>
+<form id="chatForm">
+<label for="question">Your question</label>
+<input id="question" type="text" maxlength="500" placeholder="e.g. What is phishing?" required>
+<button type="submit">Ask MARVSEC</button>
+</form>
+<p class="small">Do not share passwords, verification codes, private information or sensitive files here.</p>
+</div>
+</section>
+
+<section id="academy">
+<h2>🎓 Cybersecurity Academy</h2>
+<div class="card">
+<h3>Beginner lesson: phishing</h3>
+<p>Phishing is a scam where someone pretends to be a trusted person or organisation to trick you into sharing information, sending money or opening something harmful.</p>
+<p><strong>Remember:</strong> Stop, check the sender, inspect the request, and verify using an official channel you find independently.</p>
+</div>
+<div class="card">
+<h3>Knowledge quiz</h3>
+<p id="quizQuestion">You receive an unexpected message asking for your bank PIN. What should you do?</p>
+<div id="quizChoices" class="grid">
+<button class="secondary" onclick="answerQuiz(false)">Reply with the PIN</button>
+<button class="secondary" onclick="answerQuiz(true)">Do not share it; contact the bank through its official channel</button>
+<button class="secondary" onclick="answerQuiz(false)">Click the message link immediately</button>
+</div>
+<div id="quizResult" class="result" aria-live="polite">Choose an answer to check your knowledge.</div>
+<button class="secondary" onclick="nextQuiz()" style="margin-top:10px">Next question</button>
+</div>
+</section>
+
+<section id="safety">
+<h2>🛡️ Online Safety Centre</h2>
+<div class="card">
+<h3>Protect your digital life</h3>
+<ul>
+<li>Use a different, long password for each account.</li>
+<li>Turn on two-factor authentication where available.</li>
+<li>Never share your PIN, password or one-time verification code.</li>
+<li>Keep your phone, browser and apps updated.</li>
+<li>Install apps from official app stores.</li>
+<li>Back up important files.</li>
+<li>Use official contact details when checking unexpected requests.</li>
+</ul>
+</div>
+<div class="notice"><strong>Important:</strong> MARVSEC AI is an educational project, not an emergency response service or a substitute for a qualified cybersecurity professional. It does not scan devices, verify websites in real time or guarantee protection.</div>
+</section>
+</main>
+<footer><p><strong>MARVSEC AI</strong> © 2026</p><p>Building a safer digital future.</p></footer>
+
+<script>
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+function togglePassword(){const field=document.getElementById("passwordInput");field.type=field.type==="password"?"text":"password";}
+function checkPassword(){
+ const p=document.getElementById("passwordInput").value;
+ const out=document.getElementById("passwordResult");
+ const bar=document.getElementById("passwordBar");
+ if(!p){out.textContent="Please enter a made-up test password.";bar.style.width="0";return;}
+ let score=0;const tips=[];
+ if(p.length>=14)score++;else tips.push("Try 14 or more characters.");
+ if(/[a-z]/.test(p)&&/[A-Z]/.test(p))score++;else tips.push("Use a mix of uppercase and lowercase letters, if helpful.");
+ if(/[0-9]/.test(p))score++;else tips.push("Consider including numbers.");
+ if(/[^A-Za-z0-9]/.test(p))score++;else tips.push("Consider including a symbol.");
+ if(!/(.)\1{2,}/.test(p))score++;else tips.push("Avoid repeating the same character several times.");
+ const labels=["Very weak","Weak","Fair","Good","Strong","Stronger pattern"];
+ bar.style.width=(score/5*100)+"%";
+ out.textContent=labels[score]+". "+(tips.length?"Suggestions: "+tips.join(" "):"Good length and variety. A unique passphrase is often easier to remember.");
+}
+function checkUrl(){
+ const raw=document.getElementById("urlInput").value.trim(),out=document.getElementById("urlResult");
+ if(!raw){out.textContent="Enter a link to check.";return;}
+ let u;try{u=new URL(raw.includes("://")?raw:"https://"+raw);}catch(e){out.textContent="This does not look like a valid web address. Do not open it if you are unsure.";return;}
+ const flags=[];
+ if(u.protocol!=="https:")flags.push("It does not use HTTPS.");
+ if(u.username||u.password)flags.push("The address contains unusual login information.");
+ if(u.hostname.startsWith("xn--")||u.hostname.includes(".xn--"))flags.push("The domain uses an encoded format that can sometimes disguise lookalike names.");
+ if(/^\d{1,3}(\.\d{1,3}){3}$/.test(u.hostname))flags.push("It uses a numeric IP address instead of a familiar domain.");
+ if(u.hostname.split(".").length>4)flags.push("It has an unusually long set of subdomains.");
+ if(/login|verify|wallet|gift|free|secure|account/i.test(u.hostname))flags.push("The domain contains words sometimes used in deceptive links. This alone does not prove it is malicious.");
+ out.textContent=(flags.length?"Warning signs found:\n• "+flags.join("\n• "):"No obvious warning signs were detected by these simple checks.")+"\n\nThis is only a basic offline check. It cannot confirm that a site is safe or malicious. Do not enter private information unless you independently trust the site.";
+}
+const answers=[
+ {q:"You receive an unexpected message asking for your bank PIN. What should you do?",a:["Reply with the PIN","Do not share it; contact the bank through its official channel","Click the message link immediately"],correct:1,why:"Correct. Banks should not ask you to disclose your PIN in a message."},
+ {q:"What does two-factor authentication add?",a:["A second verification step","A public password","A faster internet connection"],correct:0,why:"Correct. It adds another check beyond your password."},
+ {q:"What should you do with an unexpected attachment?",a:["Open it quickly","Forward it to everyone","Verify the sender and purpose first"],correct:2,why:"Correct. Unexpected attachments can be dangerous; verify before opening."},
+ {q:"Is it safe to reuse one password everywhere?",a:["Yes, it is easier","No, use unique passwords","Only for banking"],correct:1,why:"Correct. Unique passwords limit damage if one account is compromised."}
+];
+let quizIndex=0;
+function renderQuiz(){
+ const q=answers[quizIndex];document.getElementById("quizQuestion").textContent=q.q;
+ const box=document.getElementById("quizChoices");box.innerHTML="";
+ q.a.forEach((choice,i)=>{const b=document.createElement("button");b.className="secondary";b.textContent=choice;b.onclick=()=>answerQuiz(i===q.correct);b.dataset.choice=i;box.appendChild(b);});
+ document.getElementById("quizResult").textContent="Choose an answer to check your knowledge.";
+}
+function answerQuiz(correct){
+ const q=answers[quizIndex];const result=document.getElementById("quizResult");
+ result.textContent=(correct?"Correct! ":"Not quite. ")+q.why;
+ result.className="result "+(correct?"good":"bad");
+}
+function nextQuiz(){quizIndex=(quizIndex+1)%answers.length;renderQuiz();}
+const guide=[
+ {keys:["phishing","scam","fake message"],reply:"Phishing is a scam that tries to trick you into revealing information or taking an unsafe action. Check the sender, avoid unexpected links, and verify requests through an official channel."},
+ {keys:["password","passphrase"],reply:"Use a long, unique password or passphrase for every account. A password manager can help. Never share your password or reuse it across important accounts."},
+ {keys:["malware","virus"],reply:"Malware is harmful software. Reduce risk by updating your device, installing apps from trusted sources, avoiding unexpected attachments and keeping backups."},
+ {keys:["two factor","2fa","verification code","otp"],reply:"Two-factor authentication adds another verification step to your sign-in. Never give a one-time code to someone who contacts you unexpectedly."},
+ {keys:["safe browsing","website","https","link"],reply:"Check the full website address carefully, watch for lookalike spelling, and reach important services using their official app or a bookmark. HTTPS alone does not prove a site is trustworthy."},
+ {keys:["hello","hi","hey"],reply:"Hello! I'm the MARVSEC learning assistant. Ask me about passwords, phishing, malware, two-factor authentication or safe browsing."}
+];
+document.getElementById("chatForm").addEventListener("submit",function(e){
+ e.preventDefault();const field=document.getElementById("question"),q=field.value.trim();if(!q)return;
+ const chat=document.getElementById("chat");const user=document.createElement("p");user.innerHTML="<strong>You:</strong> ";user.appendChild(document.createTextNode(q));chat.appendChild(user);
+ const match=guide.find(item=>item.keys.some(k=>q.toLowerCase().includes(k)));
+ const reply=match?match.reply:"I can help with beginner topics such as passwords, phishing, malware, two-factor authentication and safe browsing. Try asking about one of those topics. This version uses a built-in guide, not a live AI service.";
+ const bot=document.createElement("p");const label=document.createElement("strong");label.textContent="MARVSEC: ";bot.appendChild(label);bot.appendChild(document.createTextNode(reply));chat.appendChild(bot);chat.scrollTop=chat.scrollHeight;field.value="";
+});
+renderQuiz();
+</script>
+</body>
+</html>
